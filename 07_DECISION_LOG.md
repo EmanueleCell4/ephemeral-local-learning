@@ -1,0 +1,26 @@
+# Registro delle decisioni
+
+| Data | Decisione | Motivo | Alternative scartate |
+|---|---|---|---|
+| 2026-12-01 | Progetto di ricerca, non startup | Obiettivo dichiarato: una scoperta sulle architetture | Startup con clienti; candidatura a un lab |
+| 2026-12-01 | Learner continuo invece del modello da 700B su M3 | 700B in 8 GB richiede ~0,07 bit/peso: vietato dal principio dei cassetti; gia esplorato (LLM in a Flash, llama.cpp) | Modello enorme sul Mac (congelato in idee_dopo.md) |
+| 2026-12-01 | Ricerca bibliografica: CONDITIONAL GO | Pezzi esistenti in coppie, combinazione completa non trovata; ma regole locali sul testo ancora indietro (CMP 2026) e regole condivise difficili da ottimizzare (Pedersen & Risi) | — |
+| 2026-12-01 | Verifica anti-imbroglio obbligatoria | Programmazione via AI: rischio di scambiare un bug per una scoperta | — |
+| 2026-12-01 | Usare ~/mlx-env | Python 3.15.0a1 di sistema incompatibile con MLX | — |
+| 2026-12-01 | Esp. 0 chiuso: pesi effimeri = piccolo vantaggio di velocita, nessun vantaggio di energia | Dati E0e | — |
+| 2026-12-01 | Esp. 3 parte dalla variante A | Miglior rapporto qualita/costo | Variante C (troppo lenta) |
+| 2026-12-02 | E4 invalidato, sostituito da E4c con protocollo fissato prima | Errore di costruzione trovato da E4b; servono piu dati, contesto 64, 3 semi, regolazione equa | Correggere E4 e basta (test ancora debole) |
+| 2026-12-02 | Fogli locali puri non bastano per reti profonde | E4c: la distanza raddoppia da 2 a 8 fogli; i fogli locali non guadagnano nulla dalla profondita | Proseguire con esp. 5 (crescita) nella forma originale: inutile se i fogli nuovi non imparano nulla di utile |
+| 2026-12-02 | Prossima domanda: quanto lontano deve arrivare l'errore? | La sovrapposizione (errore che attraversa 1 foglio in piu) recupera ~45% della distanza a 8 fogli | — |
+| 2026-12-03 | Esp. 5 chiuso: le squadre da 4 recuperano l'86% della distanza dalla backprop | Dati E5, validita superata (1 e 8 identici a E4c) | — |
+| 2026-12-03 | Stella polare: superintelligenza efficiente. Ogni esperimento deve dire su quale gradino della scala ci fa salire e come lo misuriamo; se nessuno, non si fa | Tenere l'obiettivo grande senza perdere la verificabilita | Inseguire la SI direttamente (non misurabile oggi) |
+| 2026-12-03 | Candidati per l'esp. 6: (a) "solo sul sorprendente" + squadre da 4, (b) pesi a 1,58 bit, (c) dimenticanza H1, (d) BabyLM. Raccomandato (a), eventualmente unito a (b) | (a) e il primo esperimento che misura energia per risultato (denominatore dell'Indice Genesis) con il laboratorio attuale | Esp. 6 su Qwen+LoRA: da rivalutare con la regola della stella |
+| 2026-12-03 | Esp. 6 = "solo sul sorprendente" (exp6_surprise.py). Criteri fissati prima: C0 'tutto' = 2,467 +/- 0,03; C1 >7,9 su casuali; C2 'sorpresa 10%' perdita <= 0,05 e tempo <= 60%; C3 sorpresa batte casuale di >= 0,012 | Primo numero su energia per risultato; controlli 'casuale' per separare l'effetto della sorpresa da quello di imparare meno | Pesi a 1,58 bit nello stesso esperimento (rinviato: una variabile alla volta) |
+| 2026-12-03 | Obiettivo personale: ITS Microsoft (2 anni) -> startup. Genesis = farsi un nome + possibile base tecnologica. Obiettivo di ricerca immediato: la tesi "la comprensione si paga a bit, non a pagine" | Scelta del fondatore | Ricerca come fine in se' (decisione del 2026-12-01 superata) |
+| 2026-12-03 | Strada del teorema: dati (esp. 6b) -> enunciato preciso -> revisione umana (MathOverflow / ricercatore) -> Lean 4 | Un assistente alla dimostrazione controlla la prova, non l'enunciato | — |
+| 2026-12-03 | Esp. 6 chiuso, NEGATIVO: scegliere per sorpresa e' molto peggio che scegliere a caso | Dati E6, 3 semi, C0 OK | — |
+| 2026-12-03 | Esp. 6b: costo CONTATO (1 indovinare, 3 studiare); aggiunta, PRIMA del lancio, la versione 'ripasso pesato' (byte facili ripassati con peso 1/quota, per non distorcere le proporzioni) | E6 mostra che la distorsione e' il problema; il cronometro e l'energia non seguono il lavoro risparmiato | Cronometro come costo principale |
+| 2026-12-03 | Dopo l'esp. 6b: "officina" per accelerare il laboratorio (togliere le attese per gruppo, mx.compile, 16 bit) | Stima: la GPU lavora ~10% del tempo; senza questo, il costo contato non diventa energia risparmiata | — |
+| 2026-12-03 | Controllo pre-lancio esp. 6b: corretti 2 difetti di progetto. (1) 'programmato' lineare studiava in media 52% -> non poteva mai passare C2; ora scende in fretta (media 19%). (2) Soglie troppo basse (1-2 bit) -> quota studiata troppo alta; ora 2/4/6 bit, ripasso a 4 bit. Griglia lr spostata a 1e-4/3e-4 (3e-4 era sempre al bordo). Aggiunto C4: il peso del ripasso conta? | Senza correzioni l'esperimento avrebbe fallito per colpa del progetto, non dell'idea | — |
+| 2026-12-04 | Esp. 6b chiuso, NEGATIVO su C2; C4 positivo (il peso corregge la distorsione di 0,24) | Dati E6b, 3 semi, C0 OK | — |
+| 2026-12-04 | La tesi "si paga a bit" non e' smentita ma qui manca la sua condizione: il mondo non diventa mai familiare (l'errore scende fino all'ultimo byte). Prossimo test (6c): un flusso con RIPETIZIONE (testo A, poi B, poi di nuovo A), dove la familiarita' esiste per costruzione. Unisce la tesi e H1 (rimparare dai frammenti) | Testare la tesi dove le sue premesse valgono | Altre soglie sullo stesso flusso (stesso problema) |
